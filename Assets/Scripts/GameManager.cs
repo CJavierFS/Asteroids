@@ -403,5 +403,10 @@ public class GameManager : MonoBehaviour
 
         // Restaurar velocidad normal del tiempo.
         Time.timeScale = 1;
-    }    
+    }
+
+    public int GetScore()
+    {
+        return score;
+    }
 }

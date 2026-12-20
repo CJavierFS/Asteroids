@@ -35,6 +35,8 @@ public class EnemySpawner : MonoBehaviour
     // Retardo inicial antes de empezar a generar enemigos.
     [SerializeField] float delay;
 
+    [SerializeField] private CJFSBossSpawner cJFSBossSpawner;
+
     void Start()
     {
         // Iniciar corrutina de generación continua de enemigos.
@@ -58,12 +60,15 @@ public class EnemySpawner : MonoBehaviour
         // Bucle infinito de generación de enemigos.
         while (true)
         {
-            // Calcular posición de spawn con X aleatorio y Y fijo del spawner.
-            // Esto crea apariciones impredecibles a lo ancho de la pantalla.
-            Vector3 position = new Vector3(Random.Range(MIN_X, MAX_X), transform.position.y, 0);
-            
-            // Instanciar nave enemiga en la posición calculada.
-            Instantiate(enemy, position, Quaternion.identity);
+            if (!cJFSBossSpawner.IsBossActive())
+            {
+                // Calcular posición de spawn con X aleatorio y Y fijo del spawner.
+                // Esto crea apariciones impredecibles a lo ancho de la pantalla.
+                Vector3 position = new Vector3(Random.Range(MIN_X, MAX_X), transform.position.y, 0);
+                
+                // Instanciar nave enemiga en la posición calculada.
+                Instantiate(enemy, position, Quaternion.identity);
+            }     
 
             // Esperar intervalo fijo antes del siguiente spawn.
             yield return new WaitForSeconds(interval);
