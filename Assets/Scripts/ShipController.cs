@@ -62,6 +62,18 @@ public class ShipController : MonoBehaviour
     // Referencia al GameManager para consultar estado (pausa/game over).
     GameManager game;
 
+    // Separación entre los 2 disparos.
+    [SerializeField] private float doubleShootOffset = 0.15f;
+    // Angulo entre los disparos triples
+    [SerializeField] private float tripleShootAngle = 15f;
+    // Prefab del escudo
+    [SerializeField] private GameObject shieldVisual;
+
+    // Nivel de disparos (1 normal, 2 doble y 3 triple)
+    private int shootLevel = 1;
+    // Bool de si tiene escudo
+    private bool hasShield = false;
+
     void Start()
     {
         // Guardar posición inicial para respawn posterior.
@@ -87,12 +99,7 @@ public class ShipController : MonoBehaviour
         // Fire1 mapea a: botón izquierdo del ratón, Left CTRL, o Joystick Button 0.
         if (active && !game.IsPaused() && Input.GetButtonDown("Fire1")) 
         {
-            // Calcular posición del disparo ligeramente por delante de la nave.
-            Vector3 position = transform.position;
-            Vector3 shootPosition = new Vector3(position.x, position.y + SHOOT_OFFSET, position.z);
-            
-            // Instanciar proyectil en la posición calculada.
-            Instantiate(shoot, shootPosition, Quaternion.identity);
+            Shoot();
         }
     }
 
@@ -173,6 +180,13 @@ public class ShipController : MonoBehaviour
     */
     void DestroyShip()
     {
+        // Comprobamos si tiene escudo, si lo tiene, cambiamos a false el hasshield, desactivamos el escudo visual y salimos del método con return, para que no se ejecute el resto del código.
+        if (hasShield)
+        {
+            hasShield = false;
+            shieldVisual.SetActive(false);
+            return;
+        }
         // Desactivar nave inmediatamente para evitar inputs durante destrucción.
         active = false;
 
@@ -182,6 +196,9 @@ public class ShipController : MonoBehaviour
         // Notificar al GameManager sobre pérdida de vida.
         GameManager gm = GameManager.GetInstance();
         gm.LoseLife();
+
+        // Reseteamos el índice de los powerups al morir.
+        gm.ResetPowerUps();
         
         // Si el juego no ha terminado, instanciar nueva nave para respawn.
         if (!gm.IsGameOver())
@@ -264,5 +281,48 @@ public class ShipController : MonoBehaviour
 
         // Marcar nave como activa para permitir control del jugador.
         active = true;
+    }
+
+    // Disparo, que instancia distintos disparos según el nivel.
+    private void Shoot()
+    {
+        // Calcular posición del disparo ligeramente por delante de la nave.
+        Vector3 position = transform.position;
+        Vector3 shootPosition = new Vector3(position.x, position.y + SHOOT_OFFSET, position.z);
+
+        switch (shootLevel)
+        {
+            case 1:
+                // Instanciar proyectil en la posición calculada.
+                Instantiate(shoot, shootPosition, Quaternion.identity);
+                break;
+
+            case 2:
+                // Instanciar los 2 disparos, pero con un pequeño offset a cada lado.
+                Instantiate(shoot, shootPosition + Vector3.right * doubleShootOffset, Quaternion.identity);
+                Instantiate(shoot, shootPosition + Vector3.left * doubleShootOffset, Quaternion.identity);
+                break;
+
+            case 3:
+                // Instanciar los 3 disparos en ángulo, el central recto y a cada lado el tripleshootangle.
+                Instantiate(shoot, shootPosition, Quaternion.Euler(0, 0, - tripleShootAngle));
+                Instantiate(shoot, shootPosition, Quaternion.identity);
+                Instantiate(shoot, shootPosition, Quaternion.Euler(0, 0, + tripleShootAngle));
+                break;
+        }
+    }
+
+    // Asisgnamos el nivel de disparo.
+    public void SetShootLevel(int level)
+    {
+        shootLevel = level;
+    }
+
+    // Método público para activar el escudo.
+    public void ActivateShield()
+    {
+        hasShield = true;
+        // Activa el gameobject del visual del escudo.
+        shieldVisual.SetActive(true);
     }
 }

@@ -60,6 +60,7 @@ public class EnemySpawner : MonoBehaviour
         // Bucle infinito de generación de enemigos.
         while (true)
         {
+            // Genera enemigos si no está el boss en pantalla.
             if (!cJFSBossSpawner.IsBossActive())
             {
                 // Calcular posición de spawn con X aleatorio y Y fijo del spawner.

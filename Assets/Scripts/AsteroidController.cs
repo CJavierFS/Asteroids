@@ -35,6 +35,15 @@ public class AsteroidController : MonoBehaviour
     [SerializeField] GameObject explosion;
     // Prefab del asteroide pequeño usado al fragmentar uno grande.
     [SerializeField] GameObject asteroid;
+
+    // Bool para marcar cual es el asteroide que tiene los powerups.
+    [SerializeField] private bool isBonusAsteroid = false;
+    // Prefab del asteroide bonus.
+    [SerializeField] GameObject bonusAsteroid;
+    // Probabilidad de que aparezca el bonusasteroid.
+    [SerializeField] private float bonusProbability = 0.15f;
+    // Prefabs de los power ups.
+    [SerializeField] GameObject[] powerUps;
     
     // Número de impactos acumulados (solo relevante para asteroides grandes).
     int hitCount;
@@ -104,6 +113,12 @@ public class AsteroidController : MonoBehaviour
         }
         else
         {
+            // Antes de destruir o asteroide pequeno, comprobamos si é bonus, para soltar o power up
+            if (isBonusAsteroid == true)
+            {
+                SpawnPowerUp();
+            }
+
             // Los asteroides pequeños se destruyen con un solo impacto.
             DestroyAsteroid();
         }
@@ -172,8 +187,17 @@ public class AsteroidController : MonoBehaviour
         // s alterna entre +1 y -1 para invertir la componente horizontal.
         for (int i=0, s=1; i<2; i++, s*=-1)
         {
+            // Guardamos el asteroide grande en una variable
+            GameObject selectedAsteroid = asteroid;
+
+            // Si sale en el rango de probabilidad, asignamos el asteroide bonus al gameobject
+            if (i == 0 && Random.value < bonusProbability)
+            {
+                selectedAsteroid = bonusAsteroid;
+            }
+
             // Instanciar asteroide pequeño en la posición del padre.
-            GameObject smallAsteroid = Instantiate(asteroid, position, Quaternion.identity);
+            GameObject smallAsteroid = Instantiate(selectedAsteroid, position, Quaternion.identity);
             
             // Obtener el Rigidbody2D del nuevo asteroide pequeño.
             Rigidbody2D rbSmall = smallAsteroid.GetComponent<Rigidbody2D>();
@@ -184,6 +208,17 @@ public class AsteroidController : MonoBehaviour
             
             // Heredar la velocidad angular para mantener rotación similar.
             rbSmall.angularVelocity = angularVelocity;
+        }
+    }
+
+    // Método para que aparezca el asteroide de powerups
+    private void SpawnPowerUp()
+    {
+        int index = GameManager.GetInstance().GetPowerUpIndex();
+
+        if (index < powerUps.Length)
+        {
+            Instantiate (powerUps[index], transform.position, Quaternion.identity);
         }
     }
 }

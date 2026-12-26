@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
     const int SCORE_ASTEROID_SMALL = 25;
     const string DATA_FILE = "data.json";
 
+    const int SCORE_BOSS = 250;
+
     [Header("GUI")]
     // Texto con la puntuación actual.
     [SerializeField] Text txtScore;
@@ -62,6 +64,8 @@ public class GameManager : MonoBehaviour
     bool gameOver;
     bool paused;
     GameData gameData;
+
+    private int powerUpIndex = 0;
 
     /*
     IsGameOver
@@ -182,6 +186,9 @@ public class GameManager : MonoBehaviour
                 break;
             case "AsteroidSmall":
                 pts = SCORE_ASTEROID_SMALL;
+                break;
+            case "Boss":
+                pts = SCORE_BOSS;
                 break;
         }
         
@@ -405,8 +412,36 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1;
     }
 
+    // Metodo público para que devuelva la puntuación.
     public int GetScore()
     {
         return score;
+    }
+
+    // Metodo público para que devuelva el índice de los powerups.
+    public int GetPowerUpIndex()
+    {
+        return powerUpIndex;
+    }
+
+    // Metodo público para que cargue el siguiente índice de powerups.
+    public void NextPowerUp()
+    {
+        if (powerUpIndex < 4)
+        {
+            powerUpIndex++;
+        }
+    }
+
+    // Reseteamos el índice de los power ups.
+    public void ResetPowerUps()
+    {
+        powerUpIndex = 0;
+    }
+
+    // Incrementamos 1 vida al recoger el powerup.
+    public void AddLife()
+    {
+        lives++;
     }
 }

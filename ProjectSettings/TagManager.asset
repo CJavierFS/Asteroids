@@ -10,6 +10,7 @@ TagManager:
   - AsteroidSmall
   - ShootEnemy
   - Boss
+  - PowerUp
   layers:
   - Default
   - TransparentFX
@@ -21,7 +22,7 @@ TagManager:
   - LimitsH
   - Asteroids
   - LimitsV
-  - 
+  - PowerUps
   - 
   - 
   - 

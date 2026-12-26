@@ -50,8 +50,13 @@ MonoBehaviour:
   force: 1.5
   explosion: {fileID: 6342417946637247385, guid: 2c3f9b56dc47222389c4727857946ad1, type: 3}
   asteroid: {fileID: 1704430692480826936, guid: 69914eececf73479c8a16cb814b13c6f, type: 3}
+  isBonusAsteroid: 0
+  bonusAsteroid: {fileID: 1704430692480826936, guid: b1227495949ef7c46a2e42db793ef5de, type: 3}
+  bonusProbability: 0.3
+  powerUps: []
 --- !u!212 &6377478714316297689
 SpriteRenderer:
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -70,6 +75,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -91,9 +98,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1b84325848f256a63a0db46faba82c85, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -103,8 +112,8 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!58 &450653962760272844
 CircleCollider2D:
   m_ObjectHideFlags: 0
